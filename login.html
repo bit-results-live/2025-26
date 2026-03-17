@@ -1,0 +1,323 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-77717540-1"></script>
+
+	<script>
+		window.dataLayer = window.dataLayer || [];
+
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+
+		gtag('js', new Date());
+
+
+
+		gtag('config', 'UA-77717540-1');
+	</script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Online Results</title>
+
+
+	<!-- Le styles -->
+	<link href="https://ioncudos.in/bit_online_results/assets/css/bootstrap/bootstrap.min.css" rel="stylesheet" type="text/css" /><link href="https://ioncudos.in/bit_online_results/assets/css/bootstrap/bootstrap-responsive.min.css" rel="stylesheet" type="text/css" /><link href="https://ioncudos.in/bit_online_results/assets/css/jqueryui/jquery-ui-1.10.2.custom.css" rel="stylesheet" type="text/css" /><link href="https://ioncudos.in/bit_online_results/assets/css/custom/generic.css" rel="stylesheet" type="text/css" /><link href="https://ioncudos.in/bit_online_results/assets/css/custom/datepicker.css" rel="stylesheet" type="text/css" /><link href="https://ioncudos.in/bit_online_results/assets/css/custom/student_result.css" rel="stylesheet" type="text/css" />
+	<!-- Le scripts -->
+	<script  src="https://ioncudos.in/bit_online_results/assets/js/library/jquery-1.9.1.min.js" language="javascript" type="text/javascript">
+</script><script  src="https://ioncudos.in/bit_online_results/assets/js/library/bootstrap.min.js" language="javascript" type="text/javascript">
+</script><script  src="https://ioncudos.in/bit_online_results/assets/js/library/jquery.validate.min.js" language="javascript" type="text/javascript">
+</script><script  src="https://ioncudos.in/bit_online_results/assets/js/library/jquery-ui-1.10.2.custom.min.js" language="javascript" type="text/javascript">
+</script><script  src="https://ioncudos.in/bit_online_results/assets/js/custom/generic.js" language="javascript" type="text/javascript">
+</script></head>
+<input type="hidden" id="get_baseurl" value="https://ioncudos.in/bit_online_results/" />
+<input type="hidden" id="hid_val" value="1" />
+
+<body id="result_body" class="result_vw" onload="noBack();"
+	onpageshow="if (event.persisted) noBack();">
+	<div class="navbar-default container-fluid  container-header">
+		<div class="row">
+			<div class="col-md-12 col-xs-12" style="background-color: #fff;">
+				<div class="col-md-6 col-xs-8 col-md-offset-3 col-xs-offset-2">
+					<img src="https://ioncudos.in/bit_online_results/assets/images/title_card.png" class="img-responsive" />
+				</div>
+			</div>
+		</div>
+	</div><!--Allow PDF download for the students -->
+<input type="hidden" name="allow_pdf" id="allow_pdf" value="0">
+<!--Set college logo and org name in the header part -->
+<div class="container-fluid">
+	<div class="col-md-12 col-xs-12">
+		<div id="result_label" class="row" >
+
+			<div class="col-md-offset-4 col-md-4 col-xs-12" style="min-height: 550px;">
+
+				<div class="login_screen">
+					<div id="login-outer" class="">
+						<form id="login-form">
+
+							<div class="row">
+								<div class="col-xs-12 col-md-12 " style=" margin-top: 20%;"> <!--<span class="usn_heading">Online Result</span>-->
+									<div class="panel panel-info usn_body">
+										<div class="panel-body" style="">
+											<div class="row">
+												<div class="form-group">
+													<div class="row">
+														<br />
+														<div class="col-xs-10 col-sm-9 col-md-9 col-md-offset-2 col-sm-offset-2 ">
+															<input type="text" name="usn" value="" id="usn" class="form-control" placeholder="USN"  />															<span id='usn_exist' class="danger"></span>
+														</div>
+														<div class="col-xs-10 col-sm-9 col-md-9 col-md-offset-2  col-sm-offset-2 " style="margin-top:2px;">
+															<input type="text" name="dob" value="" id="dob" class="form-control datepicker" placeholder="DATE OF BIRTH"  />															<span id='dob_exist' class="danger"></span>
+														</div>
+														<div class="col-xs-10 col-sm-9 col-md-9 col-md-offset-2 col-sm-offset-2  " style="margin-top:2px;">
+															<select name="semester" class="form-control" id="semester" style="display:none;">
+<option value="" selected="selected">semester</option>
+</select>															<span id='semester_exist' class="danger"></span>
+														</div>
+													</div>
+													<br />
+													<div class="row">
+														<div class=" col-xs-4 col-sm-4 col-md-4 col-md-offset-2  col-sm-offset-2 ">
+															<button type="button" id="result_submit" disabled class="btn btn-primary">SUBMIT</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<input type='hidden' value=https://ioncudos.in/bit_online_results/ id='base_url'>
+								</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+
+
+	</div>
+	<!-- <div id="imp_notes" class="row" style="margin-top:5%">
+		<div class="col-md-offset-4 col-md-6 col-sm-12 col-xs-12">
+		<h3 style="text-decoration:underline;">Note: Important Dates</h3>
+		<table width="65%"><tr><td>
+			<strong><p>Last date for applying for REVALUATION:</td><td> <span style="color:red"></span></p></strong></td></tr>
+			<!--<tr><td><strong><p>Last date for applying for PHOTOCOPY:</td><td > <span style="color:red">16-August-2016</span></p></strong></td></tr><tr><td>
+			
+			<!-- <strong><p>Announcement of REVALUATION RESULTS:</td><td> <span style="color:red">19-August-2016</span></p></strong></td><tr><td>
+			<strong><p>Registration for MAKE UP EXAMINATION: </td><td><span style="color:red">20-August-2016</p></strong>
+			
+			</span></td></tr><tr><td>
+			<strong><p>Commencement of MAKE UP EXAMINATION: </td><td> <span style="color:red">23-August-2016</span></p></strong></td></tr>
+			-->
+	</table>
+</div>
+</div>
+<!-- HTML tags for Student USN screen -->
+<div class="row">
+
+	<div id="org_details" style="display:none;">
+		<div class="row" id="student_details">
+
+
+			<div class="col-md-12 col-xs-12">
+				<div class="col-md-12 col-xs-12 text-center" style="margin-top:5px;">
+					<strong>Provisional Results of SEE August - September 2025 Examinations</strong>
+
+				</div>
+				<div class="col-md-12 col-xs-12" style="margin-top:5px;">
+					<div class="col-md-offset-2 col-md-4 col-xs-7">
+						<div class="form-group">
+							Name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : &nbsp;&nbsp;
+							<span type="text" id="stud_name" style="font-weight: bold;font-size: 12px;"></span>
+						</div>
+					</div>
+					<div class="col-md-offset-2 col-md-4 col-xs-5">
+						<div class="form-group"> USN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+							<span type="text" id="stud_usn" style="font-weight: bold;font-size: 12px;"></span>
+						</div>
+					</div>
+					<div class="col-md-offset-2 col-md-4 col-xs-7">
+						<div class="form-group"> Program &nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;
+
+							<span type="text" id="stud_pgm" style="position:relative;left:1%;font-weight: bold;font-size: 12px;"></span>
+						</div>
+					</div>
+					<div class="col-md-offset-2 col-md-4 col-xs-5">
+						<div class="form-group"> Semester &nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+							<span type="text" id="stud_sem" style="font-weight: bold;font-size: 12px;"></span>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-offset-10 col-md-2 col-xs-12 pdf_allow" style="    position: relative;right: 11%;bottom: 6px;">
+					<div class="form-group">
+						<form method="POST" id="result_print_form" target="_blank" action="https://ioncudos.in/bit_online_results/student_result/generate_result">
+							<input type='hidden' id='usn_value' value="" name='usn_value'>
+							<input type="button" value="Download Result" id="print_result" class="btn btn-primary">
+						</form>
+					</div>
+				</div>
+			</div>
+			<!-- Displaying Student Result in a table(appending through js file in result table div)-->
+
+			<div class="col-md-offset-2 col-md-8 col-xs-12">
+				<div class="table-responsive">
+					<div class="" id="result_table"></div>
+				</div>
+			</div>
+		</div>
+
+
+
+
+		<div class="col-md-12 col-xs-12" id="sgpa_details">
+
+			<div class="col-md-offset-2 col-md-3 col-xs-6">
+				<div class="form-group">
+					<label class="control-label"> SGPA :</label>
+					<strong><span type="text" id="stud_sgpa" /></span></strong>
+				</div>
+			</div>
+			<div class="col-md-offset-2 col-md-3 col-xs-6">
+				<div class="form-group">
+					<label class="control-label"> CGPA :</label>
+					<strong><span type="text" id="stud_cgpa" /></span></strong>
+				</div>
+			</div>
+		</div>
+
+		<div class="row" id="grade_details">
+			<div class="col-md-offset-2 col-md-8 col-xs-12">
+				<!-- <div class="table-responsive ug" style="font-size:12px; display:none"><strong>Grade and Grade Points : 2020 Scheme</strong>
+			<table id="grade_table_ug" width="100%" class="table table-bordered"     style="border: 1px solid #C1C1C1;border-collapse: separate !important;padding:0px;font-size:10px"><thead>			
+			<tr>
+								<th>Level</th>
+								<th style="text-align:center">Outstanding</th>
+								<th>Excellent</th>
+								<th>Very Good</th>
+								<th>Good</th>
+								<th style="text-align:center">Above Average</th>
+								<th>Poor</th>
+								<th>Fail</th>
+							</tr></thead><tr>
+							<td><strong>Letter Grade</strong></td>
+							<td align="center">S</td>
+							<td align="center">A</td>
+							<td align="center">B</td>
+							<td align="center">C</td>
+							<td align="center">D</td>
+							<td align="center">E</td>
+							<td align="center">F</td></tr>
+							<tr>
+							<td><strong>Grade Points</strong></td>
+							<td align="center">10</td>
+							<td align="center">09</td>
+							<td align="center">08</td>
+							<td align="center">07</td>
+							<td align="center">06</td>
+							<td align="center">04</td>
+							<td align="center">00</td>
+							</tr></table>
+			
+		</div> -->
+
+				<div class="table-responsive ug"><strong>Grade and Grade Points : </strong>
+					<table width="100%" class="table table-bordered" style="border: 1px solid #C1C1C1;border-collapse: separate !important;padding:0px;">
+						<thead>
+							<tr>
+								<th>Level</th>
+								<th>Outstanding</th>
+								<th>Excellent</th>
+								<th>Very Good</th>
+								<th>Good</th>
+								<th>Above Average</th>
+								<th>Average</th>
+								<th>Poor</th>
+								<th>Fail</th>
+							</tr>
+						</thead>
+						<tr>
+							<td><strong>Letter Grade</strong></td>
+							<td align="center">O</td>
+							<td align="center">A+</td>
+							<td align="center">A</td>
+							<td align="center">B+</td>
+							<td align="center">B</td>
+							<td align="center">C</td>
+							<td align="center">P</td>
+							<td align="center">F</td>
+						</tr>
+						<tr>
+							<td><strong>Grade Points</strong></td>
+							<td align="center">10</td>
+							<td align="center">09</td>
+							<td align="center">08</td>
+							<td align="center">07</td>
+							<td align="center">06</td>
+							<td align="center">05</td>
+							<td align="center">04</td>
+							<td align="center">00</td>
+						</tr>
+					</table>
+
+				</div>
+				<div class="table-responsive pg"><strong>Grade and Grade Points</strong>
+					<table id="grade_table_pg" width="100%" class="table table-bordered" style="border: 1px solid #C1C1C1;border-collapse: separate !important;padding:0px;">
+						<thead>
+							<tr>
+								<th>Level</th>
+								<th style="text-align:center">Outstanding</th>
+								<th>Excellent</th>
+								<th>Very Good</th>
+								<th>Good</th>
+								<th style="text-align:center">Average</th>
+								<th>Pass</th>
+								<th>Fail</th>
+							</tr>
+						</thead>
+						<tr>
+							<td><strong>Letter Grade</strong></td>
+							<td align="center">O</td>
+							<td align="center">A+</td>
+							<td align="center">A</td>
+							<td align="center">B+</td>
+							<td align="center">B</td>
+							<td align="center">C</td>
+							<td align="center">F</td>
+						</tr>
+						<tr>
+							<td><strong>Grade Points</strong></td>
+							<td align="center">10</td>
+							<td align="center">09</td>
+							<td align="center">08</td>
+							<td align="center">07</td>
+							<td align="center">06</td>
+							<td align="center">05</td>
+							<td align="center">00</td>
+						</tr>
+					</table>
+
+				</div>
+			</div>
+			<div class="col-md-offset-2 col-md-8 col-xs-12">
+				<div id="note_text" style="margin-bottom:10px;"> <b>Note:</b> DX - NSAR / NSSR WH - Results Withheld</div>
+			</div>
+		</div>
+
+
+	</div>
+	<div class="col-md-offset-4 col-md-4 col-xs-12">
+		<div id="withheld_msg"></div>
+	</div>
+
+</div>
+</div>
+</div>
+</body>
+<div class="footer"><p>Powered by IonEMS (<a id="link_id" href="#" target="_blank" style="color:white;">www.ionidea.com</a>)</p></div><script type="text/javascript">$("#link_id").on('mouseover',function(){//location.reload('href','http://www.ionidea.com');$("#link_id").attr('href','http://www.ionidea.com');});$("#link_id").on('mouseout',function(){//location.reload('href','http://www.ionidea.com');$("#link_id").attr('href','#');});</script></body></html><script  src="https://ioncudos.in/bit_online_results/assets/js/custom/bootstrap-datepicker.js" language="javascript" type="text/javascript">
+</script><script  src="https://ioncudos.in/bit_online_results/assets/js/custom/student_result.js" language="javascript" type="text/javascript">
+</script>
